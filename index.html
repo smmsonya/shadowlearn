@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShadowLearn.pro offers academic writing support, editing, proofreading, and deadline-friendly help for students." />
+  <title>ShadowLearn — Academic Support Without the Panic</title>
+
+  <style>
+    :root {
+      --blue-900: #073d5f;
+      --blue-700: #0879a5;
+      --blue-500: #23aee0;
+      --blue-100: #eaf7fd;
+      --yellow: #ffc24a;
+      --ink: #263746;
+      --muted: #667785;
+      --line: #dbeaf2;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(7, 61, 95, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f9fdff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(219, 234, 242, 0.8);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      color: var(--blue-900);
+      letter-spacing: -0.04em;
+      font-size: 1.35rem;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #e4f7ff, #ffffff);
+      border: 1px solid #bfe7f7;
+      box-shadow: 0 8px 20px rgba(35, 174, 224, 0.16);
+      font-size: 1.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #40505c;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-700);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--blue-700);
+      color: white;
+      box-shadow: 0 12px 28px rgba(8, 121, 165, 0.2);
+    }
+
+    .btn-secondary {
+      background: var(--yellow);
+      color: #27343d;
+    }
+
+    .btn-ghost {
+      border: 1px solid #b7c9d2;
+      background: white;
+      color: var(--ink);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 92px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(35,174,224,.18), transparent 25%),
+        radial-gradient(circle at 12% 85%, rgba(255,194,74,.14), transparent 22%),
+        linear-gradient(180deg, #ffffff, #f2fbff);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: 70px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 70px solid rgba(35, 174, 224, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-700);
+      font-weight: 900;
+      background: var(--blue-100);
+      border: 1px solid #cbeefb;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 5vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      color: #33404a;
+      max-width: 780px;
+    }
+
+    h1 span {
+      color: var(--blue-700);
+    }
+
+    .hero-copy p {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.16rem;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 34px;
+      color: #536674;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ddf7ea;
+      color: #168354;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .quote-card {
+      position: relative;
+      padding: 24px;
+      border: 1px solid #bce4f3;
+      background: rgba(255,255,255,.88);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .quote-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #d9eff7;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .quote-inner {
+      position: relative;
+      z-index: 1;
+      padding: 12px;
+    }
+
+    .quote-card h2 {
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 7px;
+      font-size: 0.94rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      background: #f3f9fc;
+      border: 1px solid #d9e9f1;
+      border-radius: 13px;
+      padding: 14px 15px;
+      color: #33444f;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 4px rgba(35,174,224,.12);
+    }
+
+    .price-box {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 2.35rem;
+      line-height: 1;
+      font-weight: 950;
+      color: #33404a;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .stats {
+      margin-top: -34px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 26px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--blue-700);
+      font-size: 1.8rem;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      margin-bottom: 15px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: white;
+      transition: .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #b6e3f4;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-100);
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 9px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .how {
+      background: #eef9fd;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid #d6edf6;
+    }
+
+    .step-number {
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 950;
+      color: rgba(8, 121, 165, 0.18);
+      margin-bottom: 15px;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .rating-card {
+      background: linear-gradient(150deg, var(--blue-900), var(--blue-700));
+      color: white;
+      border-radius: 24px;
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100%;
+    }
+
+    .rating-number {
+      font-size: 4rem;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .stars {
+      color: #ffd36c;
+      letter-spacing: 4px;
+      margin: 12px 0;
+      font-size: 1.25rem;
+    }
+
+    .rating-card p {
+      color: rgba(255,255,255,.8);
+    }
+
+    .review-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .review {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .review strong {
+      display: block;
+    }
+
+    .review small {
+      color: var(--muted);
+    }
+
+    .review p {
+      color: #536674;
+    }
+
+    .review .stars {
+      margin: 0;
+      color: #f2ad24;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .cta {
+      padding-top: 20px;
+      padding-bottom: 92px;
+    }
+
+    .cta-box {
+      border-radius: 28px;
+      padding: 58px;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.16), transparent 25%),
+        linear-gradient(135deg, #075c84, #0a8ab9);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      max-width: 720px;
+    }
+
+    .cta-box p {
+      margin-top: 12px;
+      color: rgba(255,255,255,.82);
+      max-width: 680px;
+    }
+
+    footer {
+      padding: 36px 0 46px;
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .stats-grid,
+      .services-grid,
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+
+      .nav-actions .btn-primary {
+        padding: 11px 14px;
+      }
+
+      .stats-grid,
+      .services-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .price-box,
+      .cta-box {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .cta-box {
+        padding: 36px 24px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="ShadowLearn home">
+        <span class="brand-mark">👻</span>
+        <span>ShadowLearn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">What we do</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">Why us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#reviews">See reviews</a>
+        <a class="btn btn-primary" href="https://shadowlearn.pro" target="_blank" rel="noopener">Order now →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">✦ Academic support built around real deadlines</div>
+
+          <h1>
+            Less deadline panic.
+            <span>More work you can feel confident about.</span>
+          </h1>
+
+          <p>
+            ShadowLearn.pro helps students with essays, research papers, editing,
+            proofreading, formatting, and other academic tasks. Clear communication,
+            transparent pricing, and support when your calendar starts looking scary.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="https://shadowlearn.pro" target="_blank" rel="noopener">
+              Get academic help
+            </a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item"><span class="check">✓</span> Original work</div>
+            <div class="trust-item"><span class="check">✓</span> Private & secure</div>
+            <div class="trust-item"><span class="check">✓</span> Deadline-friendly support</div>
+          </div>
+        </div>
+
+        <aside class="quote-card" aria-label="Price estimator">
+          <div class="quote-inner">
+            <h2>Estimate your order</h2>
+
+            <div class="field">
+              <label for="level">Academic level</label>
+              <select id="level">
+                <option value="1">High School</option>
+                <option value="1.2">College</option>
+                <option value="1.45">University</option>
+                <option value="1.8">Master's</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="paper">Type of work</label>
+              <select id="paper">
+                <option value="1">Essay</option>
+                <option value="1.15">Research paper</option>
+                <option value="0.75">Editing & proofreading</option>
+                <option value="1.25">Case study</option>
+                <option value="1.1">Coursework</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="deadline">Deadline</label>
+              <select id="deadline">
+                <option value="1">14 days</option>
+                <option value="1.15">7 days</option>
+                <option value="1.35">3 days</option>
+                <option value="1.65">24 hours</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pages">Number of pages</label>
+              <input id="pages" type="number" min="1" max="100" value="1" />
+            </div>
+
+            <div class="price-box">
+              <div>
+                <div class="price-label">Estimated price</div>
+                <div class="price" id="price">$11.00</div>
+              </div>
+              <a class="btn btn-primary" href="https://shadowlearn.pro" target="_blank" rel="noopener">
+                Continue →
+              </a>
+            </div>
+
+            <p class="mini-note">
+              Demo calculator. Connect it to your real pricing logic before launch.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Support availability</span>
+        </div>
+        <div class="stat">
+          <strong>100+</strong>
+          <span>Academic subject areas</span>
+        </div>
+        <div class="stat">
+          <strong>4.8/5</strong>
+          <span>Example rating*</span>
+        </div>
+        <div class="stat">
+          <strong>On time</strong>
+          <span>Deadline-focused workflow</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What ShadowLearn can help with</div>
+          <h2>Support for the tasks students actually lose sleep over</h2>
+          <p>
+            From a rough first draft to final formatting, choose the kind of help that matches your situation.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon">📝</div>
+            <h3>Essays & assignments</h3>
+            <p>Structured, topic-focused academic work shaped around your instructions and deadline.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🔬</div>
+            <h3>Research papers</h3>
+            <p>Help with outlining, argument flow, source integration, and clear academic structure.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">✍️</div>
+            <h3>Editing & proofreading</h3>
+            <p>Grammar, clarity, tone, formatting, and readability improvements without changing your voice.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">📚</div>
+            <h3>Coursework support</h3>
+            <p>Reliable help for longer projects that need consistent structure and careful planning.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">📊</div>
+            <h3>Presentations & reports</h3>
+            <p>Clear slides, logical flow, concise text, and presentation-ready organization.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">📐</div>
+            <h3>Formatting & citations</h3>
+            <p>APA, MLA, Chicago, Harvard, and other styles checked down to the small details.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Simple process</div>
+          <h2>Three steps between “I am doomed” and “Okay, this is manageable”</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3>Share the task</h3>
+            <p>Add your topic, instructions, deadline, formatting style, and any files your expert should review.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3>Get matched</h3>
+            <p>Your order is assigned to a suitable academic expert based on the subject and complexity.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3>Review the result</h3>
+            <p>Receive the completed work, check it carefully, and request adjustments when needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Student feedback</div>
+          <h2>A calmer experience from order to delivery</h2>
+          <p>
+            Use real, verified review data here before publishing. The examples below are layout placeholders.
+          </p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="rating-card">
+            <div class="rating-number">4.8</div>
+            <div class="stars">★★★★★</div>
+            <h3>Average rating</h3>
+            <p>
+              Replace this figure with a verified score from your actual review platform or customer database.
+            </p>
+          </div>
+
+          <div class="review-stack">
+            <article class="review">
+              <div class="review-top">
+                <div>
+                  <strong>Mia, Business student</strong>
+                  <small>Example testimonial</small>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>
+                “The process was much clearer than I expected. I could explain the assignment,
+                upload the rubric, and ask questions without chasing anyone for updates.”
+              </p>
+            </article>
+
+            <article class="review">
+              <div class="review-top">
+                <div>
+                  <strong>Daniel, Psychology student</strong>
+                  <small>Example testimonial</small>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>
+                “What helped most was the structure. My draft stopped feeling like twelve random paragraphs
+                wearing a trench coat.”
+              </p>
+            </article>
+
+            <article class="review">
+              <div class="review-top">
+                <div>
+                  <strong>Leah, Nursing student</strong>
+                  <small>Example testimonial</small>
+                </div>
+                <div class="stars">★★★★☆</div>
+              </div>
+              <p>
+                “The editing notes were specific and easy to follow. I understood what was changed and why,
+                which made the final paper feel more like my own work.”
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why ShadowLearn</div>
+          <h2>Human support, without the robotic copy-and-paste feeling</h2>
+          <p>
+            The page is intentionally written in a natural, direct tone so the brand feels helpful rather than overly corporate.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon">🔒</div>
+            <h3>Confidential by design</h3>
+            <p>Personal details and uploaded files should be protected with secure handling and clear privacy rules.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">💬</div>
+            <h3>Real communication</h3>
+            <p>Students should be able to ask questions, clarify instructions, and understand what is happening.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">⏱️</div>
+            <h3>Built around deadlines</h3>
+            <p>Urgency is treated seriously, with expectations and delivery timing shown clearly from the start.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Your deadline is getting closer. Your panic does not have to.</h2>
+            <p>
+              Tell ShadowLearn what you are working on and get a clear estimate before you commit.
+            </p>
+          </div>
+
+          <a class="btn btn-secondary" href="https://shadowlearn.pro" target="_blank" rel="noopener">
+            Visit ShadowLearn.pro →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> ShadowLearn.pro. All rights reserved.</div>
+
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Refund policy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const level = document.getElementById("level");
+    const paper = document.getElementById("paper");
+    const deadline = document.getElementById("deadline");
+    const pages = document.getElementById("pages");
+    const price = document.getElementById("price");
+
+    function updatePrice() {
+      const base = 11;
+      const total =
+        base *
+        Number(level.value) *
+        Number(paper.value) *
+        Number(deadline.value) *
+        Math.max(1, Number(pages.value || 1));
+
+      price.textContent = `$${total.toFixed(2)}`;
+    }
+
+    [level, paper, deadline, pages].forEach((element) => {
+      element.addEventListener("input", updatePrice);
+      element.addEventListener("change", updatePrice);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updatePrice();
+  </script>
+</body>
+</html>
